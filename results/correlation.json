@@ -1,0 +1,32 @@
+{
+ "points": [
+  {
+   "dataset": "scifact",
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "baseline": 0.6863002612489066,
+   "gain": -0.05735475204625873,
+   "n": 300
+  },
+  {
+   "dataset": "nfcorpus",
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "baseline": 0.3210211700141073,
+   "gain": 0.021671049731815828,
+   "n": 323
+  }
+ ],
+ "excluded_small_n": 6,
+ "min_n": 30,
+ "all": {
+  "n": 2,
+  "pearson_r": null
+ },
+ "llm_only": {
+  "n": 0,
+  "pearson_r": null
+ }
+}

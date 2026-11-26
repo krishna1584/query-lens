@@ -1,0 +1,159 @@
+{
+ "scifact": [
+  {
+   "query_id": "1191",
+   "text": "The amount of publicly available DNA data doubles every 10 years.",
+   "delta_ndcg@10": 0.6309297535714575,
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "helped"
+  },
+  {
+   "query_id": "1179",
+   "text": "The PRR MDA5 has a central DExD/H RNA helices domain.",
+   "delta_ndcg@10": 0.43067655807339306,
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "helped"
+  },
+  {
+   "query_id": "727",
+   "text": "Ly6C hi monocytes have a lower inflammatory capacity compared to their Ly6C lo counterparts.",
+   "delta_ndcg@10": 0.11314719276545837,
+   "retriever": "contriever",
+   "strategy": "hyde",
+   "provider": "gemini",
+   "kind": "helped"
+  },
+  {
+   "query_id": "684",
+   "text": "Lack of clpC does not affect sporulation efficiency in Bacillus subtilis cells.",
+   "delta_ndcg@10": -0.5,
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "171",
+   "text": "Basophils counteract disease development in patients with systemic lupus erythematosus (SLE).",
+   "delta_ndcg@10": -0.5,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "232",
+   "text": "Cataract and trachoma are the primary cause of blindness in Southern Sudan.",
+   "delta_ndcg@10": -0.13092975357145753,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "775",
+   "text": "Mice defective for deoxyribonucleic acid (DNA) polymerase I (polI) reveal increased sensitivity to ionizing radiation (IR).",
+   "delta_ndcg@10": -0.053519473901208314,
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "hurt"
+  }
+ ],
+ "nfcorpus": [
+  {
+   "query_id": "PLAIN-583",
+   "text": "antinutrients",
+   "delta_ndcg@10": 0.6253338941235216,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-561",
+   "text": "aneurysm",
+   "delta_ndcg@10": 0.46737911848037356,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-593",
+   "text": "apnea",
+   "delta_ndcg@10": 0.43734888382569426,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-2311",
+   "text": "veal",
+   "delta_ndcg@10": 0.3889580943680543,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-3292",
+   "text": "Are Multivitamins Good For You?",
+   "delta_ndcg@10": 0.3689742442474547,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-332",
+   "text": "Can antioxidant-rich spices counteract the effects of a high-fat meal?",
+   "delta_ndcg@10": -0.37594947999616213,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-418",
+   "text": "Fresh fruit versus frozen--which is better?",
+   "delta_ndcg@10": -0.2891249658878828,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-1667",
+   "text": "muscle health",
+   "delta_ndcg@10": -0.21366026733914079,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-541",
+   "text": "American Dental Association",
+   "delta_ndcg@10": -0.17856411732486627,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-934",
+   "text": "coffee",
+   "delta_ndcg@10": -0.1592627414211757,
+   "retriever": "bm25",
+   "strategy": "rm3",
+   "provider": "-",
+   "kind": "hurt"
+  }
+ ]
+}

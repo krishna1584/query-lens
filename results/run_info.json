@@ -1,0 +1,85 @@
+{
+ "run_date": "2026-11-26T10:10:15+00:00",
+ "datasets": {
+  "scifact": {
+   "label": "SciFact",
+   "domain": "Scientific claims / biomedical",
+   "docs": 5183,
+   "test_queries": 300
+  },
+  "nfcorpus": {
+   "label": "NFCorpus",
+   "domain": "Nutrition / medical",
+   "docs": 3633,
+   "test_queries": 323
+  }
+ },
+ "retrievers": {
+  "bm25": {
+   "label": "BM25",
+   "kind": "sparse",
+   "role": "sparse baseline"
+  },
+  "contriever": {
+   "label": "Contriever (unsupervised)",
+   "kind": "dense",
+   "role": "weak dense",
+   "model": "facebook/contriever",
+   "query_prefix": "",
+   "passage_prefix": "",
+   "normalize": false
+  },
+  "bge": {
+   "label": "BGE-small-en-v1.5 (supervised)",
+   "kind": "dense",
+   "role": "strong dense",
+   "model": "BAAI/bge-small-en-v1.5",
+   "query_prefix": "Represent this sentence for searching relevant passages: ",
+   "passage_prefix": "",
+   "normalize": true
+  }
+ },
+ "llm_providers": {
+  "gemini": {
+   "label": "Gemini",
+   "configured_model": "gemini-3.5-flash-lite"
+  },
+  "groq": {
+   "label": "Groq",
+   "configured_model": "llama-3.1-8b-instant"
+  }
+ },
+ "llm_cache": {
+  "gemini": {
+   "scifact": {
+    "passage": {
+     "n": 10,
+     "models": [
+      "gemini-3.5-flash-lite"
+     ],
+     "first_call": "2026-11-26T10:03:34+00:00",
+     "last_call": "2026-11-26T10:05:43+00:00"
+    }
+   }
+  }
+ },
+ "llm_settings": {
+  "temperature": 0,
+  "max_output_tokens": 128
+ },
+ "split": {
+  "seed": 42,
+  "dev_fraction": 0.3
+ },
+ "router_latency_budget_ms": 2500,
+ "top_k": 100,
+ "environment": {
+  "python": "3.14.7",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.11.0+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "sentence_transformers": "6.3.0",
+  "bm25s": "0.3.16"
+ }
+}

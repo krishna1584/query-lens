@@ -1,0 +1,23 @@
+# Data + evaluation
+ir_measures>=0.4
+bm25s>=0.2
+PyStemmer>=2.2
+numpy
+scipy
+pandas
+pyarrow          # reads the BEIR parquet files
+tqdm
+python-dotenv
+
+# Dense retrieval (CPU is fine). For a smaller CPU-only torch install, first run:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+sentence-transformers>=3.0
+
+# LLM providers (free hosted APIs only)
+google-genai
+openai
+
+# API server
+fastapi
+uvicorn[standard]

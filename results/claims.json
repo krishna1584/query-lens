@@ -1,0 +1,28 @@
+[
+ {
+  "id": 1,
+  "verdict": "pending",
+  "evidence": "Too few LLM outputs so far (max 10 queries per setting; need >= 30). Run scripts/03, then 04."
+ },
+ {
+  "id": 2,
+  "verdict": "pending",
+  "evidence": "Too few LLM outputs so far (max 10 queries per setting; need >= 30). Run scripts/03, then 04."
+ },
+ {
+  "id": 3,
+  "verdict": "partly",
+  "evidence": "SciFact: RM3 -5.7* vs. BM25; NFCorpus: RM3 +2.2* vs. BM25.",
+  "rule": "Supported if on some dataset RM3 improves BM25 and is within 1 point of the best LLM strategy; partly if it only improves BM25."
+ },
+ {
+  "id": 4,
+  "verdict": "pending",
+  "evidence": "Too few LLM outputs so far (max 10 queries per setting; need >= 30). Run scripts/03, then 04."
+ },
+ {
+  "id": 5,
+  "verdict": "pending",
+  "evidence": "Too few LLM outputs so far (max 10 queries per setting; need >= 30). Run scripts/03, then 04."
+ }
+]
