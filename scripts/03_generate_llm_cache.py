@@ -17,6 +17,7 @@ Examples
     python scripts/03_generate_llm_cache.py --provider groq
     python scripts/03_generate_llm_cache.py --provider gemini --dataset scifact --limit 60
     python scripts/03_generate_llm_cache.py --provider groq --tasks passage
+    python scripts/03_generate_llm_cache.py --provider gemini --dataset scifact --tasks passage --split test --limit 20
 """
 import argparse
 import random
@@ -26,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from core.config import DATASETS, SPLIT_SEED
-from core.datasets import load_queries
+from core.datasets import load_queries, load_split
 from core.providers import (LLMCache, ProviderUnavailable, QuotaExhausted, cached_generate,
                             get_provider)
 from core.reformulate.prompts import TEMPLATES, build_prompt
@@ -44,6 +45,9 @@ def main():
     ap.add_argument("--dataset", choices=list(DATASETS), help="default: all datasets")
     ap.add_argument("--tasks", nargs="+", choices=list(TEMPLATES), default=list(TEMPLATES))
     ap.add_argument("--limit", type=int, default=None, help="queries per dataset (default: all)")
+    ap.add_argument("--split", choices=["dev", "test"], default=None,
+                    help="only queries from the router's dev (30%%) or test (70%%) split. "
+                         "Useful with a tiny daily quota: 'test' queries also count for the router evaluation")
     args = ap.parse_args()
 
     provider = get_provider(args.provider)
@@ -57,7 +61,11 @@ def main():
     try:
         for ds in datasets:
             queries = load_queries(ds)
-            qids = ordered_query_ids(ds)[: args.limit]
+            qids = ordered_query_ids(ds)
+            if args.split:
+                keep = set(load_split(ds)[args.split])
+                qids = [q for q in qids if q in keep]
+            qids = qids[: args.limit]
             for task in args.tasks:
                 cache = LLMCache(args.provider, ds, task)
                 todo = [q for q in qids if cache.get(q) is None]

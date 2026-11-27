@@ -317,7 +317,10 @@ def claims(rows, corr, router_rows):
     # 5. our framework (router)
     rr = [r for r in router_rows if r["provider"] != "-" and r["n_queries"] >= MIN_N]
     if not rr:
-        out.append({"id": 5, **pending})
+        max_rn = max((r["n_queries"] for r in router_rows if r["provider"] != "-"), default=0)
+        out.append({"id": 5, "verdict": "pending",
+                    "evidence": f"Router is evaluated only on held-out test-split queries with LLM outputs: "
+                                f"{max_rn} so far, need >= {MIN_N}. Run scripts/03 with --split test, then 04."})
     else:
         better_q = sum(r["results"]["router"]["ndcg@10"] >= max(r["results"]["never"]["ndcg@10"],
                                                                 r["results"]["always"]["ndcg@10"]) - 0.005 for r in rr)

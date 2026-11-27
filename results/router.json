@@ -49,13 +49,13 @@
      "ndcg@10": 0.6951052771921726,
      "recall@100": 0.9142857142857143,
      "mrr@10": 0.6575831443688586,
-     "ms": 0.9802728600334376
+     "ms": 1.1026866678591996
     },
     "router": {
      "ndcg@10": 0.6473949343745828,
      "recall@100": 0.9114285714285715,
      "mrr@10": 0.598131141345427,
-     "ms": 5.4176480963914875,
+     "ms": 6.206782386704747,
      "p_vs_never": 0.000686341151660762
     }
    },
@@ -1117,6 +1117,142 @@
   },
   {
    "dataset": "scifact",
+   "retriever": "bm25",
+   "provider": "gemini",
+   "n_queries": 20,
+   "label": "lexical",
+   "always_strategy": "q2d",
+   "results": {
+    "never": {
+     "ndcg@10": 0.6250070217020957,
+     "recall@100": 0.9,
+     "mrr@10": 0.5652777777777778,
+     "ms": 0.7938300084788352
+    },
+    "router": {
+     "ndcg@10": 0.6981643426381112,
+     "recall@100": 0.9,
+     "mrr@10": 0.6416666666666667,
+     "ms": 1437.4954200133309,
+     "p_vs_never": 0.13749437822918287
+    },
+    "always": {
+     "ndcg@10": 0.6917210793856485,
+     "recall@100": 0.9,
+     "mrr@10": 0.6329166666666667,
+     "ms": 2511.072420015996,
+     "p_vs_never": 0.16990118790291825
+    }
+   },
+   "chosen_counts": {
+    "rm3": 4,
+    "q2d": 16
+   },
+   "decisions": [
+    {
+     "qid": "1014",
+     "planned": "q2d",
+     "chosen": "rm3"
+    },
+    {
+     "qid": "1024",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1140",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1196",
+     "planned": "q2d",
+     "chosen": "rm3"
+    },
+    {
+     "qid": "1245",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1281",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1332",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1370",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1382",
+     "planned": "q2d",
+     "chosen": "rm3"
+    },
+    {
+     "qid": "219",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "233",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "362",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "436",
+     "planned": "q2d",
+     "chosen": "rm3"
+    },
+    {
+     "qid": "440",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "443",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "540",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "544",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "628",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "649",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "882",
+     "planned": "q2d",
+     "chosen": "q2d"
+    }
+   ]
+  },
+  {
+   "dataset": "scifact",
    "retriever": "contriever",
    "provider": "-",
    "n_queries": 210,
@@ -1127,13 +1263,13 @@
      "ndcg@10": 0.655588647062377,
      "recall@100": 0.919047619047619,
      "mrr@10": 0.6192838246409674,
-     "ms": 30.71638143128006
+     "ms": 41.01165761960493
     },
     "router": {
      "ndcg@10": 0.655588647062377,
      "recall@100": 0.919047619047619,
      "mrr@10": 0.6192838246409674,
-     "ms": 30.71638143128006,
+     "ms": 41.01165761960493,
      "p_vs_never": null
     }
    },
@@ -2195,6 +2331,142 @@
   },
   {
    "dataset": "scifact",
+   "retriever": "contriever",
+   "provider": "gemini",
+   "n_queries": 20,
+   "label": "weak",
+   "always_strategy": "hyde",
+   "results": {
+    "never": {
+     "ndcg@10": 0.6193583939313176,
+     "recall@100": 0.95,
+     "mrr@10": 0.6041666666666667,
+     "ms": 36.78512999904342
+    },
+    "router": {
+     "ndcg@10": 0.6476294047961902,
+     "recall@100": 0.95,
+     "mrr@10": 0.5991666666666666,
+     "ms": 1508.8228249938786,
+     "p_vs_never": 0.6219126551673934
+    },
+    "always": {
+     "ndcg@10": 0.6226294047961902,
+     "recall@100": 0.95,
+     "mrr@10": 0.5658333333333333,
+     "ms": 2591.723834998272,
+     "p_vs_never": 0.9597297355791325
+    }
+   },
+   "chosen_counts": {
+    "none": 4,
+    "hyde": 16
+   },
+   "decisions": [
+    {
+     "qid": "1014",
+     "planned": "hyde",
+     "chosen": "none"
+    },
+    {
+     "qid": "1024",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1140",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1196",
+     "planned": "hyde",
+     "chosen": "none"
+    },
+    {
+     "qid": "1245",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1281",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1332",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1370",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "1382",
+     "planned": "hyde",
+     "chosen": "none"
+    },
+    {
+     "qid": "219",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "233",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "362",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "436",
+     "planned": "hyde",
+     "chosen": "none"
+    },
+    {
+     "qid": "440",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "443",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "540",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "544",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "628",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "649",
+     "planned": "hyde",
+     "chosen": "hyde"
+    },
+    {
+     "qid": "882",
+     "planned": "hyde",
+     "chosen": "hyde"
+    }
+   ]
+  },
+  {
+   "dataset": "scifact",
    "retriever": "bge",
    "provider": "-",
    "n_queries": 210,
@@ -2205,13 +2477,13 @@
      "ndcg@10": 0.7202489043793477,
      "recall@100": 0.9452380952380952,
      "mrr@10": 0.6967309145880575,
-     "ms": 30.836873333291372
+     "ms": 36.75803285579951
     },
     "router": {
      "ndcg@10": 0.7202489043793477,
      "recall@100": 0.9452380952380952,
      "mrr@10": 0.6967309145880575,
-     "ms": 30.836873333291372,
+     "ms": 36.75803285579951,
      "p_vs_never": null
     }
    },
@@ -3272,6 +3544,142 @@
    ]
   },
   {
+   "dataset": "scifact",
+   "retriever": "bge",
+   "provider": "gemini",
+   "n_queries": 20,
+   "label": "strong",
+   "always_strategy": "hyde",
+   "results": {
+    "never": {
+     "ndcg@10": 0.7826901803673073,
+     "recall@100": 0.95,
+     "mrr@10": 0.7576190476190476,
+     "ms": 36.29998999531381
+    },
+    "router": {
+     "ndcg@10": 0.7642366680458802,
+     "recall@100": 0.95,
+     "mrr@10": 0.7326190476190476,
+     "ms": 295.6620850049518,
+     "p_vs_never": 0.329876800921125
+    },
+    "always": {
+     "ndcg@10": 0.8293258607206008,
+     "recall@100": 1.0,
+     "mrr@10": 0.7875,
+     "ms": 2581.0503150118234,
+     "p_vs_never": 0.10830314918164938
+    }
+   },
+   "chosen_counts": {
+    "none": 17,
+    "q2d": 3
+   },
+   "decisions": [
+    {
+     "qid": "1014",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1024",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1140",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1196",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1245",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1281",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1332",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "1370",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "1382",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "219",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "233",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "362",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "436",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "440",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "443",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "540",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "544",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "628",
+     "planned": "q2d",
+     "chosen": "q2d"
+    },
+    {
+     "qid": "649",
+     "planned": "none",
+     "chosen": "none"
+    },
+    {
+     "qid": "882",
+     "planned": "none",
+     "chosen": "none"
+    }
+   ]
+  },
+  {
    "dataset": "nfcorpus",
    "retriever": "bm25",
    "provider": "-",
@@ -3283,13 +3691,13 @@
      "ndcg@10": 0.3109271137083359,
      "recall@100": 0.24829610403684182,
      "mrr@10": 0.508830243011659,
-     "ms": 0.7099823011971383
+     "ms": 0.42248451031447776
     },
     "router": {
      "ndcg@10": 0.33074831697924034,
      "recall@100": 0.30129446806368143,
      "mrr@10": 0.5056275460036522,
-     "ms": 7.366353983576698,
+     "ms": 5.225219912682784,
      "p_vs_never": 0.0032502772204279413
     }
    },
@@ -4441,13 +4849,13 @@
      "ndcg@10": 0.31012161523877796,
      "recall@100": 0.29120475291345466,
      "mrr@10": 0.49184225312543894,
-     "ms": 34.4853088485316
+     "ms": 33.25070620131209
     },
     "router": {
      "ndcg@10": 0.31012161523877796,
      "recall@100": 0.29120475291345466,
      "mrr@10": 0.49184225312543894,
-     "ms": 34.4853088485316,
+     "ms": 33.25070620131209,
      "p_vs_never": null
     }
    },
@@ -5599,13 +6007,13 @@
      "ndcg@10": 0.33581896727479454,
      "recall@100": 0.3056203314707305,
      "mrr@10": 0.5108810928501194,
-     "ms": 34.050826991617726
+     "ms": 34.197669468028884
     },
     "router": {
      "ndcg@10": 0.33581896727479454,
      "recall@100": 0.3056203314707305,
      "mrr@10": 0.5108810928501194,
-     "ms": 34.050826991617726,
+     "ms": 34.197669468028884,
      "p_vs_never": null
     }
    },

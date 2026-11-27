@@ -1,5 +1,5 @@
 {
- "run_date": "2026-11-26T10:10:15+00:00",
+ "run_date": "2026-11-27T03:11:51+00:00",
  "datasets": {
   "scifact": {
    "label": "SciFact",
@@ -53,12 +53,12 @@
   "gemini": {
    "scifact": {
     "passage": {
-     "n": 10,
+     "n": 30,
      "models": [
       "gemini-3.5-flash-lite"
      ],
      "first_call": "2026-11-26T10:03:34+00:00",
-     "last_call": "2026-11-26T10:05:43+00:00"
+     "last_call": "2026-11-27T03:07:17+00:00"
     }
    }
   }
