@@ -2,30 +2,31 @@
  {
   "id": 1,
   "verdict": "not_supported",
-  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = 0.74 (p = 0.095, n = 6); slope 0.34.",
+  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = 0.06 (p = 0.851, n = 12); slope 0.01.",
   "rule": "Supported if r < 0 with p < 0.05; partly if r < 0 but not significant."
  },
  {
   "id": 2,
   "verdict": "not_supported",
-  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever -0.6, BM25 +3.1, BGE +4.3 points.",
+  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever -1.4, BM25 +2.7, BGE +5.4 points.",
   "rule": "Supported if Contriever > BM25 > 0, BGE lowest and some BGE run drops; partly if only part of that ordering holds."
  },
  {
   "id": 3,
   "verdict": "partly",
-  "evidence": "SciFact: RM3 -5.7* vs. BM25, best BM25+LLM +4.9; NFCorpus: RM3 +2.2* vs. BM25.",
+  "evidence": "SciFact: RM3 -5.7* vs. BM25, best BM25+LLM +4.9; NFCorpus: RM3 +2.2* vs. BM25, best BM25+LLM +3.4.",
   "rule": "Supported if on some dataset RM3 improves BM25 and is within 1 point of the best LLM strategy; partly if it only improves BM25."
  },
  {
   "id": 4,
   "verdict": "supported",
-  "evidence": "Median LLM time 1794 ms vs. median search 32.6 ms (55x); 4.7% of generated content words never occur in the corpus; 29 per-query losses.",
+  "evidence": "Median LLM time 1769 ms vs. median search 32.8 ms (54x); 5.0% of generated content words never occur in the corpus; 59 per-query losses.",
   "rule": "Supported if LLM time >= 10x search time AND > 1% of generated words are absent from the corpus; partly if only one holds."
  },
  {
   "id": 5,
-  "verdict": "pending",
-  "evidence": "Router is evaluated only on held-out test-split queries with LLM outputs: 20 so far, need >= 30. Run scripts/03 with --split test, then 04."
+  "verdict": "partly",
+  "evidence": "Router within 0.5 points of the best of never/always in 2/3 settings and faster than always-expand in 3/3 (70% held-out split).",
+  "rule": "Supported if the router matches the better of never/always (within 0.5 points) everywhere while being faster than always-expand; partly if in at least half."
  }
 ]

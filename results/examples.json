@@ -93,93 +93,93 @@
  ],
  "nfcorpus": [
   {
-   "query_id": "PLAIN-583",
-   "text": "antinutrients",
-   "delta_ndcg@10": 0.6253338941235216,
+   "query_id": "PLAIN-2690",
+   "text": "Chronic Headaches and Pork Tapeworms",
+   "delta_ndcg@10": 0.4760888764851438,
    "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "strategy": "hyde",
+   "provider": "gemini",
    "kind": "helped"
   },
   {
-   "query_id": "PLAIN-561",
-   "text": "aneurysm",
-   "delta_ndcg@10": 0.46737911848037356,
+   "query_id": "PLAIN-2900",
+   "text": "Boosting Good Bacteria in the Colon Without Probiotics",
+   "delta_ndcg@10": 0.4590828233913731,
    "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "strategy": "hyde",
+   "provider": "gemini",
    "kind": "helped"
   },
   {
-   "query_id": "PLAIN-593",
-   "text": "apnea",
-   "delta_ndcg@10": 0.43734888382569426,
+   "query_id": "PLAIN-3352",
+   "text": "Boosting Heart Nerve Control",
+   "delta_ndcg@10": 0.4260967530293622,
    "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "strategy": "hyde",
+   "provider": "gemini",
    "kind": "helped"
   },
   {
-   "query_id": "PLAIN-2311",
-   "text": "veal",
-   "delta_ndcg@10": 0.3889580943680543,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "query_id": "PLAIN-2500",
+   "text": "The Saturated Fat Studies: Buttering Up the Public",
+   "delta_ndcg@10": 0.38392502592719296,
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "gemini",
    "kind": "helped"
   },
   {
-   "query_id": "PLAIN-3292",
-   "text": "Are Multivitamins Good For You?",
-   "delta_ndcg@10": 0.3689742442474547,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "query_id": "PLAIN-3026",
+   "text": "Vitamin C-Enriched Bacon",
+   "delta_ndcg@10": 0.36907024642854247,
+   "retriever": "bge",
+   "strategy": "hyde",
+   "provider": "gemini",
    "kind": "helped"
-  },
-  {
-   "query_id": "PLAIN-332",
-   "text": "Can antioxidant-rich spices counteract the effects of a high-fat meal?",
-   "delta_ndcg@10": -0.37594947999616213,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
-   "kind": "hurt"
-  },
-  {
-   "query_id": "PLAIN-418",
-   "text": "Fresh fruit versus frozen--which is better?",
-   "delta_ndcg@10": -0.2891249658878828,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
-   "kind": "hurt"
-  },
-  {
-   "query_id": "PLAIN-1667",
-   "text": "muscle health",
-   "delta_ndcg@10": -0.21366026733914079,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
-   "kind": "hurt"
-  },
-  {
-   "query_id": "PLAIN-541",
-   "text": "American Dental Association",
-   "delta_ndcg@10": -0.17856411732486627,
-   "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
-   "kind": "hurt"
   },
   {
    "query_id": "PLAIN-934",
    "text": "coffee",
-   "delta_ndcg@10": -0.1592627414211757,
+   "delta_ndcg@10": -0.563110258004194,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-2490",
+   "text": "The Actual Benefit of Diet vs. Drugs",
+   "delta_ndcg@10": -0.482922821804591,
    "retriever": "bm25",
-   "strategy": "rm3",
-   "provider": "-",
+   "strategy": "hyde",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-3271",
+   "text": "Saturated Fat & Cancer Progression",
+   "delta_ndcg@10": -0.3589542101716347,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-1183",
+   "text": "Finland",
+   "delta_ndcg@10": -0.2863459897524692,
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "gemini",
+   "kind": "hurt"
+  },
+  {
+   "query_id": "PLAIN-2061",
+   "text": "seafood",
+   "delta_ndcg@10": -0.24309789328476916,
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "gemini",
    "kind": "hurt"
   }
  ]
