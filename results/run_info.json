@@ -1,5 +1,5 @@
 {
- "run_date": "2026-11-27T03:34:26+00:00",
+ "run_date": "2026-11-28T03:25:08+00:00",
  "datasets": {
   "scifact": {
    "label": "SciFact",
@@ -53,22 +53,22 @@
   "gemini": {
    "scifact": {
     "passage": {
-     "n": 30,
+     "n": 50,
      "models": [
       "gemini-3.5-flash-lite"
      ],
      "first_call": "2026-11-26T10:03:34+00:00",
-     "last_call": "2026-11-27T03:07:17+00:00"
+     "last_call": "2026-11-28T03:15:56+00:00"
     }
    },
    "nfcorpus": {
     "passage": {
-     "n": 30,
+     "n": 60,
      "models": [
       "gemini-3.5-flash-lite"
      ],
      "first_call": "2026-11-27T03:25:26+00:00",
-     "last_call": "2026-11-27T03:31:40+00:00"
+     "last_call": "2026-11-28T03:22:16+00:00"
     }
    }
   }

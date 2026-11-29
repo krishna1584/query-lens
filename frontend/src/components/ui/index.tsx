@@ -48,7 +48,9 @@ export function Button({ className, variant, size, asChild, ...p }: ButtonProps)
 }
 
 // ---------------------------------------------------------------- Badge
-export function Badge({ className, color, style, ...p }: React.HTMLAttributes<HTMLSpanElement> & { color?: string }) {
+/** `dot` shows a small colour dot; turn it off when the badge already has an icon. */
+export function Badge({ className, color, style, dot = true, ...p }:
+  React.HTMLAttributes<HTMLSpanElement> & { color?: string; dot?: boolean }) {
   return (
     <span
       className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium", className)}
@@ -56,7 +58,7 @@ export function Badge({ className, color, style, ...p }: React.HTMLAttributes<HT
         backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`, ...style } : style}
       {...p}
     >
-      {color && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
+      {color && dot && <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />}
       {p.children}
     </span>
   );

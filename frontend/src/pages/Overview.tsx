@@ -142,7 +142,7 @@ export default function Overview() {
                 <Card className="grid gap-4 p-5 md:grid-cols-[2fr_auto_2fr] md:items-center">
                   <div><div className="text-xs font-medium text-muted-foreground">Claim {id}</div><div className="mt-1">{CLAIMS[id]}</div></div>
                   <div title={c?.rule} className="flex md:justify-center">
-                    <Badge color={v.color} className="px-3 py-1 text-sm"><v.icon className="h-4 w-4" />{v.label}</Badge>
+                    <Badge color={v.color} dot={false} className="px-3 py-1 text-sm"><v.icon className="h-4 w-4" />{v.label}</Badge>
                   </div>
                   <div className="text-sm text-muted-foreground">{c?.evidence ?? "Run the experiments to compute this."}</div>
                 </Card>
