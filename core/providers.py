@@ -41,7 +41,9 @@ PROVIDERS = {
     },
     "groq": {
         "label": "Groq",
-        "model": os.getenv("GROQ_MODEL", "llama-3.1-8b-instant"),
+        # Qwen3 is a "thinking" model; reasoning is switched off (see GroqProvider)
+        # so all 128 output tokens go to the passage, like Gemini.
+        "model": os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
         "key_env": "GROQ_API_KEY",
         "min_interval_s": float(os.getenv("GROQ_MIN_INTERVAL_S", "2.5")),
     },
@@ -98,6 +100,10 @@ class BaseProvider:
                 text = self._call(prompt)
                 return (text or "").strip(), (time.perf_counter() - t0) * 1000
             except Exception as err:                  # noqa: BLE001 - SDKs raise many types
+                msg = str(err).lower()
+                if "404" in msg or "does not exist" in msg or "not found" in msg:
+                    # wrong model name / no access: retrying cannot help
+                    raise ProviderUnavailable(f"{self.name}: {str(err)[:200]}") from err
                 if self._is_quota_error(err):
                     quota_hits += 1
                     if "per day" in str(err).lower() or "perday" in str(err).lower() or quota_hits >= 3:
@@ -138,9 +144,10 @@ class GroqProvider(BaseProvider):
         from openai import OpenAI
         if self._client is None:
             self._client = OpenAI(api_key=self.api_key, base_url="https://api.groq.com/openai/v1")
+        extra = {"reasoning_effort": "none"} if "qwen3" in self.model else {}
         resp = self._client.chat.completions.create(
             model=self.model, messages=[{"role": "user", "content": prompt}],
-            temperature=TEMPERATURE, max_tokens=MAX_OUTPUT_TOKENS)
+            temperature=TEMPERATURE, max_tokens=MAX_OUTPUT_TOKENS, extra_body=extra)
         return resp.choices[0].message.content
 
 

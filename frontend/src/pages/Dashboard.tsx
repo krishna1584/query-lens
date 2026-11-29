@@ -147,16 +147,8 @@ export default function Dashboard() {
     wins: r.wins, ties: r.ties, losses: r.losses,
   }));
 
-  // Gemini vs Groq
-  const cmp = rows.filter((r) => STRATEGY_META[r.strategy]?.llm);
-  const pairs = useMemo(() => {
-    const m = new Map<string, Record<string, MainRow>>();
-    for (const r of cmp) {
-      const k = `${r.dataset}|${r.retriever}|${r.strategy}`;
-      m.set(k, { ...(m.get(k) ?? {}), [r.provider]: r });
-    }
-    return Array.from(m.entries()).filter(([, v]) => v.gemini && v.groq);
-  }, [cmp]);
+  // Gemini vs Groq: head-to-head on exactly the queries both have (results/provider_comparison.json)
+  const pairs = (results?.provider_comparison ?? []).filter((e) => e.providers.gemini && e.providers.groq);
 
   if (loading) return <div className="space-y-4"><Skeleton className="h-10 w-64" /><Skeleton className="h-96 w-full" /></div>;
   if (!rows.length) return <Empty>No results yet. Run <code>scripts/04_run_experiments.py</code>, then reload.</Empty>;
@@ -326,25 +318,28 @@ export default function Dashboard() {
 
         <Card>
           <CardHeader><CardTitle>Gemini vs. Groq</CardTitle>
-            <CardDescription>Same queries, same strategy, different LLM. Compared on the queries both providers have.</CardDescription></CardHeader>
+            <CardDescription>Same strategy, different LLM, compared on exactly the queries both providers answered. Δ = nDCG@10 gain over the original query; p = paired t-test Gemini vs. Groq.
+              {pairs[0] && <> Models: <code>{pairs[0].providers.gemini.model}</code> vs. <code>{pairs[0].providers.groq.model}</code>.</>}</CardDescription></CardHeader>
           <CardContent>
             {pairs.length === 0 ? (
               <Empty>Needs cached outputs from both providers. Currently: {providers.length ? providers.map((p) => PROVIDER_META[p]?.label).join(", ") : "none"}.</Empty>
             ) : (
               <table className="w-full text-sm">
                 <thead className="border-b text-xs text-muted-foreground"><tr>
-                  <th className="py-2 text-left">Setting</th><th className="text-right">Gemini Δ</th><th className="text-right">Groq Δ</th>
-                  <th className="text-right">Gemini LLM</th><th className="text-right">Groq LLM</th></tr></thead>
+                  <th className="py-2 text-left">Setting</th><th className="text-right">n</th><th className="text-right">Gemini Δ</th><th className="text-right">Groq Δ</th>
+                  <th className="text-right">p</th><th className="text-right">Gemini LLM</th><th className="text-right">Groq LLM</th></tr></thead>
                 <tbody className="divide-y">
-                  {pairs.map(([k, v]) => {
-                    const [ds, ret, s] = k.split("|");
+                  {pairs.map((e) => {
+                    const g = e.providers.gemini, q = e.providers.groq;
                     return (
-                      <tr key={k}>
-                        <td className="py-2">{DATASET_META[ds].label} · {RETRIEVER_META[ret].short} · {STRATEGY_META[s].short}</td>
-                        <td className="text-right tabular-nums">{signed(v.gemini["delta_ndcg@10"])} <span className="text-muted-foreground">(n={v.gemini.n_queries})</span></td>
-                        <td className="text-right tabular-nums">{signed(v.groq["delta_ndcg@10"])} <span className="text-muted-foreground">(n={v.groq.n_queries})</span></td>
-                        <td className="text-right tabular-nums">{ms(v.gemini.llm_ms_median)}</td>
-                        <td className="text-right tabular-nums">{ms(v.groq.llm_ms_median)}</td>
+                      <tr key={`${e.dataset}${e.retriever}${e.strategy}`}>
+                        <td className="py-2">{DATASET_META[e.dataset].label} · {RETRIEVER_META[e.retriever].short} · {STRATEGY_META[e.strategy].short}</td>
+                        <td className="text-right tabular-nums text-muted-foreground">{e.n_queries}</td>
+                        <td className={cn("text-right tabular-nums", g["delta_ndcg@10"] > q["delta_ndcg@10"] && "font-bold")}>{signed(g["delta_ndcg@10"])}</td>
+                        <td className={cn("text-right tabular-nums", q["delta_ndcg@10"] > g["delta_ndcg@10"] && "font-bold")}>{signed(q["delta_ndcg@10"])}</td>
+                        <td className="text-right tabular-nums text-muted-foreground">{e.p_value == null ? "—" : e.p_value.toFixed(2)}</td>
+                        <td className="text-right tabular-nums">{ms(g.llm_ms_median)}</td>
+                        <td className="text-right tabular-nums">{ms(q.llm_ms_median)}</td>
                       </tr>
                     );
                   })}

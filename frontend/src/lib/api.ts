@@ -41,6 +41,11 @@ export interface Results {
   literature: { note: string; rows: { source: string; system: string; scifact: number | null; nfcorpus: number | null }[];
                 latency: Record<string, string | number> } | null;
   run_info: any;
+  provider_comparison: {
+    dataset: string; retriever: string; strategy: string; n_queries: number; "base_ndcg@10": number;
+    p_value: number | null;
+    providers: Record<string, { model: string; "ndcg@10": number; "delta_ndcg@10": number; llm_ms_median: number }>;
+  }[] | null;
   baselines: Record<string, Record<string, { all: Record<string, number>; dev: Record<string, number>; test: Record<string, number>; search_ms_per_query: number }>> | null;
 }
 

@@ -302,13 +302,14 @@ def claims(rows, corr, router_rows):
         out.append({"id": 4, **pending})
     else:
         llm_med = median([r["llm_ms_median"] for r in llm_rows])
-        srch_med = median([r["search_ms_median"] for r in rows if r["strategy"] == "none"])
+        # search time of the SAME expanded queries (stable; mixing BM25 ~1 ms with dense ~35 ms was not)
+        srch_med = median([r["search_ms_median"] for r in llm_rows])
         drift = [r["novel_term_rate"] for r in llm_rows if r["novel_term_rate"] is not None]
         slow = llm_med >= 10 * max(srch_med, 1e-6)
         drifts = mean(drift) > 0.01 if drift else False
         losses = sum(r["losses"] for r in llm_rows)
         out.append({"id": 4, "verdict": verdict(slow and drifts, slow or drifts),
-                    "evidence": f"Median LLM time {llm_med:.0f} ms vs. median search {srch_med:.1f} ms "
+                    "evidence": f"Median LLM time {llm_med:.0f} ms vs. median search time of the expanded query {srch_med:.1f} ms "
                                 f"({llm_med / max(srch_med, 1e-6):.0f}x); {mean(drift)*100:.1f}% of generated "
                                 f"content words never occur in the corpus; {losses} per-query losses.",
                     "rule": "Supported if LLM time >= 10x search time AND > 1% of generated words are "
@@ -332,6 +333,46 @@ def claims(rows, corr, router_rows):
                                 f"settings and faster than always-expand in {cheaper}/{len(rr)} (70% held-out split).",
                     "rule": "Supported if the router matches the better of never/always (within 0.5 points) "
                             "everywhere while being faster than always-expand; partly if in at least half."})
+    return out
+
+
+def provider_comparison(runs_by_ds):
+    """Head-to-head of LLM providers on EXACTLY the queries every provider has.
+
+    For each dataset x retriever x LLM strategy that has outputs from 2+ providers,
+    compare nDCG@10 gain over the original query and LLM latency on the shared queries,
+    with a paired t-test between providers.
+    """
+    out = []
+    for ds, runs in runs_by_ds.items():
+        for rid in runs:
+            ret, strat, prov = rid.split("|")
+            if prov == "-" or not STRATEGIES[strat]["llm"]:
+                continue
+            provs = sorted({r.split("|")[2] for r in runs
+                            if r.startswith(f"{ret}|{strat}|") and r.split("|")[2] != "-"})
+            if len(provs) < 2 or prov != provs[0]:      # handle each group once
+                continue
+            shared = set.intersection(*(set(runs[f"{ret}|{strat}|{p}"]) for p in provs))
+            if not shared:
+                continue
+            qids = sorted(shared)
+            base = runs[run_id(ret, "none", "-")]
+            entry = {"dataset": ds, "retriever": ret, "strategy": strat, "n_queries": len(qids),
+                     "base_ndcg@10": mean([base[q]["ndcg@10"] for q in qids]), "providers": {}}
+            vals = {}
+            for p in provs:
+                r = runs[f"{ret}|{strat}|{p}"]
+                vals[p] = [r[q]["ndcg@10"] for q in qids]
+                entry["providers"][p] = {
+                    "model": PROVIDERS[p]["model"],
+                    "ndcg@10": mean(vals[p]),
+                    "delta_ndcg@10": mean(vals[p]) - entry["base_ndcg@10"],
+                    "llm_ms_median": median([r[q]["llm_ms"] for q in qids]),
+                }
+            a, b = (vals[p] for p in provs[:2])
+            entry["p_value"] = None if np.allclose(a, b) else float(stats.ttest_rel(a, b).pvalue)
+            out.append(entry)
     return out
 
 
@@ -389,6 +430,7 @@ def main():
     dump("correlation.json", corr)
     dump("claims.json", cl)
     dump("examples.json", pick_examples(all_runs, all_rows))
+    dump("provider_comparison.json", provider_comparison(all_runs))
     dump("literature.json", LITERATURE)
 
     # ---- run info: exact models, dates and what was cached

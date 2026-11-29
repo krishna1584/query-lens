@@ -2,25 +2,25 @@
  {
   "id": 1,
   "verdict": "partly",
-  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = -0.06 (p = 0.858, n = 12); slope -0.01.",
+  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = -0.15 (p = 0.642, n = 12); slope -0.02.",
   "rule": "Supported if r < 0 with p < 0.05; partly if r < 0 but not significant."
  },
  {
   "id": 2,
   "verdict": "not_supported",
-  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever +0.5, BM25 +3.0, BGE +4.2 points.",
+  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever -0.6, BM25 +1.5, BGE +2.4 points.",
   "rule": "Supported if Contriever > BM25 > 0, BGE lowest and some BGE run drops; partly if only part of that ordering holds."
  },
  {
   "id": 3,
   "verdict": "partly",
-  "evidence": "SciFact: RM3 -5.7* vs. BM25, best BM25+LLM +3.2; NFCorpus: RM3 +2.2* vs. BM25, best BM25+LLM +6.2.",
+  "evidence": "SciFact: RM3 -5.7* vs. BM25, best BM25+LLM +2.5; NFCorpus: RM3 +2.2* vs. BM25, best BM25+LLM +5.5.",
   "rule": "Supported if on some dataset RM3 improves BM25 and is within 1 point of the best LLM strategy; partly if it only improves BM25."
  },
  {
   "id": 4,
   "verdict": "supported",
-  "evidence": "Median LLM time 1697 ms vs. median search 33.1 ms (51x); 5.1% of generated content words never occur in the corpus; 115 per-query losses.",
+  "evidence": "Median LLM time 1686 ms vs. median search time of the expanded query 31.7 ms (53x); 4.9% of generated content words never occur in the corpus; 193 per-query losses.",
   "rule": "Supported if LLM time >= 10x search time AND > 1% of generated words are absent from the corpus; partly if only one holds."
  },
  {

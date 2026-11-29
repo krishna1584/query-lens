@@ -210,7 +210,7 @@ def search(req: SearchRequest):
 
 
 RESULT_FILES = ["main_table", "router", "correlation", "claims", "examples", "literature",
-                "run_info", "baselines"]
+                "run_info", "baselines", "provider_comparison"]
 
 
 @app.get("/api/results")
