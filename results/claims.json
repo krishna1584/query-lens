@@ -1,14 +1,14 @@
 [
  {
   "id": 1,
-  "verdict": "partly",
-  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = -0.15 (p = 0.642, n = 12); slope -0.02.",
+  "verdict": "not_supported",
+  "evidence": "Baseline nDCG@10 vs. gain from LLM expansion: r = 0.01 (p = 0.954, n = 18); slope 0.00.",
   "rule": "Supported if r < 0 with p < 0.05; partly if r < 0 but not significant."
  },
  {
   "id": 2,
   "verdict": "not_supported",
-  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever -0.6, BM25 +1.5, BGE +2.4 points.",
+  "evidence": "Mean nDCG@10 change (q2d+HyDE): Contriever -1.7, BM25 +1.3, BGE +2.6 points.",
   "rule": "Supported if Contriever > BM25 > 0, BGE lowest and some BGE run drops; partly if only part of that ordering holds."
  },
  {
@@ -20,13 +20,13 @@
  {
   "id": 4,
   "verdict": "supported",
-  "evidence": "Median LLM time 1686 ms vs. median search time of the expanded query 31.7 ms (53x); 4.9% of generated content words never occur in the corpus; 193 per-query losses.",
+  "evidence": "Median LLM time 1703 ms vs. median search time of the expanded query 48.9 ms (35x); 4.8% of generated content words never occur in the corpus; 305 per-query losses.",
   "rule": "Supported if LLM time >= 10x search time AND > 1% of generated words are absent from the corpus; partly if only one holds."
  },
  {
   "id": 5,
-  "verdict": "partly",
-  "evidence": "Router within 0.5 points of the best of never/always in 4/6 settings and faster than always-expand in 6/6 (70% held-out split).",
+  "verdict": "not_supported",
+  "evidence": "Router within 0.5 points of the best of never/always in 4/9 settings and faster than always-expand in 9/9 (70% held-out split).",
   "rule": "Supported if the router matches the better of never/always (within 0.5 points) everywhere while being faster than always-expand; partly if in at least half."
  }
 ]

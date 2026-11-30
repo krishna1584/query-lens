@@ -143,7 +143,10 @@ class GroqProvider(BaseProvider):
     def _call(self, prompt: str) -> str:
         from openai import OpenAI
         if self._client is None:
-            self._client = OpenAI(api_key=self.api_key, base_url="https://api.groq.com/openai/v1")
+            # max_retries=0: the SDK would otherwise silently wait + retry on rate limits,
+            # and that waiting would be counted as LLM latency. Our own retry loop handles it.
+            self._client = OpenAI(api_key=self.api_key, base_url="https://api.groq.com/openai/v1",
+                                  max_retries=0)
         extra = {"reasoning_effort": "none"} if "qwen3" in self.model else {}
         resp = self._client.chat.completions.create(
             model=self.model, messages=[{"role": "user", "content": prompt}],

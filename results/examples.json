@@ -113,29 +113,38 @@
   {
    "query_id": "PLAIN-1214",
    "text": "Fosamax",
-   "delta_ndcg@10": 0.5957616317188126,
-   "retriever": "bge",
-   "strategy": "q2d",
-   "provider": "gemini",
+   "delta_ndcg@10": 0.6059848036189867,
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "groq",
    "kind": "helped"
   },
   {
    "query_id": "PLAIN-583",
    "text": "antinutrients",
-   "delta_ndcg@10": 0.5352543167750639,
+   "delta_ndcg@10": 0.576323354912681,
    "retriever": "bge",
    "strategy": "q2d",
-   "provider": "gemini",
+   "provider": "groq",
    "kind": "helped"
   },
   {
    "query_id": "PLAIN-2690",
    "text": "Chronic Headaches and Pork Tapeworms",
-   "delta_ndcg@10": 0.4760888764851438,
+   "delta_ndcg@10": 0.5189840702016433,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "groq",
+   "kind": "helped"
+  },
+  {
+   "query_id": "PLAIN-1794",
+   "text": "Panama",
+   "delta_ndcg@10": -1.0,
    "retriever": "bm25",
    "strategy": "hyde",
-   "provider": "gemini",
-   "kind": "helped"
+   "provider": "groq",
+   "kind": "hurt"
   },
   {
    "query_id": "PLAIN-3026",
@@ -147,12 +156,21 @@
    "kind": "hurt"
   },
   {
+   "query_id": "PLAIN-1568",
+   "text": "maple syrup",
+   "delta_ndcg@10": -0.7956176024115139,
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "groq",
+   "kind": "hurt"
+  },
+  {
    "query_id": "PLAIN-1909",
    "text": "pork",
-   "delta_ndcg@10": -0.784617020723013,
+   "delta_ndcg@10": -0.793584067764911,
    "retriever": "bm25",
    "strategy": "hyde",
-   "provider": "gemini",
+   "provider": "groq",
    "kind": "hurt"
   },
   {
@@ -161,24 +179,6 @@
    "delta_ndcg@10": -0.6845351232142712,
    "retriever": "contriever",
    "strategy": "q2d",
-   "provider": "gemini",
-   "kind": "hurt"
-  },
-  {
-   "query_id": "PLAIN-934",
-   "text": "coffee",
-   "delta_ndcg@10": -0.563110258004194,
-   "retriever": "contriever",
-   "strategy": "q2d",
-   "provider": "gemini",
-   "kind": "hurt"
-  },
-  {
-   "query_id": "PLAIN-3452",
-   "text": "Bowel Movement Frequency",
-   "delta_ndcg@10": -0.5191359280019661,
-   "retriever": "bm25",
-   "strategy": "hyde",
    "provider": "gemini",
    "kind": "hurt"
   }

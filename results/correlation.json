@@ -92,6 +92,24 @@
   },
   {
    "dataset": "nfcorpus",
+   "retriever": "bm25",
+   "strategy": "q2d",
+   "provider": "groq",
+   "baseline": 0.3340283314417387,
+   "gain": 0.036353096510060745,
+   "n": 70
+  },
+  {
+   "dataset": "nfcorpus",
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "groq",
+   "baseline": 0.3340283314417387,
+   "gain": -0.020733091025499417,
+   "n": 70
+  },
+  {
+   "dataset": "nfcorpus",
    "retriever": "contriever",
    "strategy": "q2d",
    "provider": "gemini",
@@ -110,6 +128,24 @@
   },
   {
    "dataset": "nfcorpus",
+   "retriever": "contriever",
+   "strategy": "q2d",
+   "provider": "groq",
+   "baseline": 0.3236921425498247,
+   "gain": -0.0671953591903251,
+   "n": 70
+  },
+  {
+   "dataset": "nfcorpus",
+   "retriever": "contriever",
+   "strategy": "hyde",
+   "provider": "groq",
+   "baseline": 0.3236921425498247,
+   "gain": -0.01202853366395712,
+   "n": 70
+  },
+  {
+   "dataset": "nfcorpus",
    "retriever": "bge",
    "strategy": "q2d",
    "provider": "gemini",
@@ -125,22 +161,40 @@
    "baseline": 0.3446194764419108,
    "gain": 0.04510577773441865,
    "n": 80
+  },
+  {
+   "dataset": "nfcorpus",
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "groq",
+   "baseline": 0.35497292923856577,
+   "gain": 0.02671667104655734,
+   "n": 70
+  },
+  {
+   "dataset": "nfcorpus",
+   "retriever": "bge",
+   "strategy": "hyde",
+   "provider": "groq",
+   "baseline": 0.35497292923856577,
+   "gain": 0.03354056418575857,
+   "n": 70
   }
  ],
- "excluded_small_n": 6,
+ "excluded_small_n": 0,
  "min_n": 30,
  "all": {
-  "n": 14,
-  "pearson_r": -0.3004998383154048,
-  "p_value": 0.29652377947282904,
-  "slope": -0.04923263084399334,
-  "intercept": 0.03172458630165625
+  "n": 20,
+  "pearson_r": -0.1413536819837406,
+  "p_value": 0.5522135906144187,
+  "slope": -0.02686722058722248,
+  "intercept": 0.01689389060032994
  },
  "llm_only": {
-  "n": 12,
-  "pearson_r": -0.14969465780217864,
-  "p_value": 0.6423979094813969,
-  "slope": -0.021116346645787997,
-  "intercept": 0.021730369816514834
+  "n": 18,
+  "pearson_r": 0.01480632860775373,
+  "p_value": 0.9535009737096932,
+  "slope": 0.002685866708373333,
+  "intercept": 0.006028358954034337
  }
 }
