@@ -50,6 +50,7 @@ python scripts/03_generate_llm_cache.py --provider groq           # LLM outputs 
 python scripts/03_generate_llm_cache.py --provider gemini --dataset scifact --limit 60
 python scripts/04_run_experiments.py     # all experiments -> results/*.json
 python scripts/05_export_tables.py       # results/main_table.csv + results/tables.md
+python scripts/06_export_static.py       # static copy for hosting without a backend (optional)
 ```
 
 Notes on step 03:
@@ -82,6 +83,21 @@ Works offline for dataset queries (everything comes from `data/` and `results/`)
 | **Framework** | Section VI as an interactive flowchart + router vs. never vs. always |
 | **About** | Method, datasets, exact models and dates, limitations, team, paper PDF |
 
+## Online (static) version, e.g. on Vercel
+
+The full app needs the Python backend (~1.4 GB RAM for the two encoder models), which free hosting plans cannot run. So the online version is **static**:
+
+1. `python scripts/06_export_static.py` runs the real backend code in offline mode (it never calls an LLM API) and saves its answers to `frontend/public/static-api/`: the results files plus the full Playground output for every example query, retriever and LLM.
+2. A production build of the frontend (`npm run build`) checks for a backend at start-up. If none answers, it reads those files instead.
+
+Everything works online except typing your own query in the Playground. For that, run the full version locally. Re-run step 06 whenever the results change.
+
+Deploy on Vercel: import the GitHub repository, set **Root Directory = `querylens/frontend`**, keep the defaults (Vite, `npm run build`, output `dist`). `frontend/vercel.json` sends every page URL to the app. No environment variables or API keys are needed: the online version never calls an LLM.
+
+To test the static version locally: `cd frontend && npm run build && npm run preview` (with the backend **not** running).
+
+For the full local version, set `QUERYLENS_OFFLINE=1` before starting uvicorn if you want to disable live LLM calls (e.g. on a shared machine).
+
 ## How this maps to our paper
 
 | Paper | Project |
@@ -113,7 +129,7 @@ querylens/
       prompts.py          # fixed prompt templates
       strategies.py       # none, rm3, q2d, hyde, rewrite
       router.py           # Section VI framework
-  scripts/01..05_*.py     # the pipeline
+  scripts/01..06_*.py     # the pipeline (06 = static export for hosting)
   backend/main.py         # FastAPI
   results/                # all experiment outputs (JSON, CSV, Markdown)
   frontend/               # Vite + React + TypeScript + Tailwind + Recharts

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import threading
 from pathlib import Path
@@ -44,6 +45,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
                    allow_methods=["*"], allow_headers=["*"])
 
 # ------------------------------------------------------------------ startup state
+# QUERYLENS_OFFLINE=1 -> never call an LLM API (cache only). Used by the static
+# export (scripts/06) and recommended for any public deployment.
+OFFLINE = os.getenv("QUERYLENS_OFFLINE", "0") == "1"
 STATE: dict = {}
 _lock = threading.Lock()          # encoders / indexes are not guaranteed thread-safe
 
@@ -83,6 +87,10 @@ def get_llm_output(provider: str, dataset: str, task: str, query: str, query_id:
     if live.get(live_key):
         return live.get(live_key), "cache", None
     prov = STATE["providers"][provider]
+    if OFFLINE:
+        if query_id:
+            return None, None, f"No cached {provider} output for this query (live LLM calls are off)"
+        return None, None, "Live LLM calls are off in this version; pick an example query"
     if not prov.available:
         return None, None, f"No {provider} API key configured (offline mode)"
     try:
@@ -96,7 +104,7 @@ def get_llm_output(provider: str, dataset: str, task: str, query: str, query_id:
 @app.get("/api/health")
 def health():
     return {"status": "ok",
-            "providers": {p: {"available": prov.available, "model": prov.model}
+            "providers": {p: {"available": prov.available and not OFFLINE, "model": prov.model}
                           for p, prov in STATE.get("providers", {}).items()},
             "results_available": (RESULTS_DIR / "main_table.json").exists()}
 

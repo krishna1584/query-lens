@@ -4,7 +4,7 @@
  * call the LLM live once (if a key is configured) and are cached.
  */
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, CheckCircle2, ChevronDown, CircleDashed, Clock, Cpu, Route as RouteIcon, Search, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, CircleDashed, Clock, Cpu, Info, Route as RouteIcon, Search, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Button, Card, Chip, Select, SectionTitle, Skeleton } from "@/components/ui";
 import { useResults } from "@/hooks/useResults";
@@ -186,17 +186,28 @@ export default function Playground() {
     setLoading(true); setError(null);
     try {
       setResp(await api.search({ query, query_id: queryId, dataset, retriever, strategies: active, provider, k: 10 }));
-    } catch (e) { setError(String(e)); } finally { setLoading(false); }
+    } catch (e) { setResp(null); setError(e instanceof Error ? e.message : String(e)); } finally { setLoading(false); }
   };
 
   const toggle = (s: string) => setStrategies((cur) => cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]);
   const baseline = resp?.columns.find((c) => c.strategy === "none")?.metrics?.["ndcg@10"];
   const providerOk = health?.providers?.[provider]?.available;
+  const isStatic = !!health?.static;
 
   return (
     <div>
       <SectionTitle eyebrow="Live demo" title="Playground"
         desc="Run one biomedical query through several reformulation strategies side by side. Relevant documents (from the official relevance judgments) are marked ✓." />
+
+      {isStatic && (
+        <div className="mb-6 flex gap-2 rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-sm">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            <b>Online version:</b> results for the example queries were computed in advance by our system and are shown exactly as it produced them.
+            Typing your own query needs the full version with the backend running locally.
+          </span>
+        </div>
+      )}
 
       <Card className="mb-8 p-5">
         <div className="grid gap-4 sm:grid-cols-3">
@@ -216,7 +227,7 @@ export default function Playground() {
             <span className="mb-1 block text-muted-foreground">LLM provider</span>
             <Select className="w-full" value={provider} onChange={(e) => setProvider(e.target.value)}>
               {["gemini", "groq"].map((p) => (
-                <option key={p} value={p}>{PROVIDER_META[p].label} {health?.providers?.[p]?.available ? `(${health.providers[p].model})` : "(cache only — no key)"}</option>
+                <option key={p} value={p}>{PROVIDER_META[p].label} {health?.static ? `(precomputed · ${health.providers?.[p]?.model ?? ""})` : health?.providers?.[p]?.available ? `(${health.providers[p].model})` : "(cache only — no key)"}</option>
               ))}
             </Select>
           </label>
@@ -242,6 +253,7 @@ export default function Playground() {
         </form>
         <p className="mt-2 text-xs text-muted-foreground">
           {queryId ? <>Test query <code>{queryId}</code>: LLM text comes from the cache and relevance judgments are known.</>
+            : isStatic ? <>Free-typed queries are not available in the online version. Pick one from <b>Example queries</b>.</>
             : <>Free-typed query: no relevance judgments{providerOk ? "; the LLM is called live once, then cached." : "; no API key, so LLM strategies are unavailable (the router falls back)."}</>}
         </p>
       </Card>
