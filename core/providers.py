@@ -45,7 +45,8 @@ PROVIDERS = {
         # so all 128 output tokens go to the passage, like Gemini.
         "model": os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
         "key_env": "GROQ_API_KEY",
-        "min_interval_s": float(os.getenv("GROQ_MIN_INTERVAL_S", "2.5")),
+        # ~13 calls/min: at 24/min the free tier started throttling (token-per-minute limit).
+        "min_interval_s": float(os.getenv("GROQ_MIN_INTERVAL_S", "4.5")),
     },
 }
 

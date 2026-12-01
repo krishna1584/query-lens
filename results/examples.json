@@ -6,7 +6,7 @@
    "delta_ndcg@10": 1.0,
    "retriever": "contriever",
    "strategy": "q2d",
-   "provider": "gemini",
+   "provider": "groq",
    "kind": "helped"
   },
   {
@@ -24,7 +24,16 @@
    "delta_ndcg@10": 1.0,
    "retriever": "bm25",
    "strategy": "hyde",
-   "provider": "gemini",
+   "provider": "groq",
+   "kind": "helped"
+  },
+  {
+   "query_id": "1024",
+   "text": "Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes.",
+   "delta_ndcg@10": 0.6666666666666667,
+   "retriever": "bge",
+   "strategy": "q2d",
+   "provider": "groq",
    "kind": "helped"
   },
   {
@@ -33,16 +42,7 @@
    "delta_ndcg@10": 0.6437928128919779,
    "retriever": "bm25",
    "strategy": "hyde",
-   "provider": "gemini",
-   "kind": "helped"
-  },
-  {
-   "query_id": "1191",
-   "text": "The amount of publicly available DNA data doubles every 10 years.",
-   "delta_ndcg@10": 0.6309297535714575,
-   "retriever": "bge",
-   "strategy": "q2d",
-   "provider": "gemini",
+   "provider": "groq",
    "kind": "helped"
   },
   {
@@ -58,9 +58,9 @@
    "query_id": "1202",
    "text": "The center of the granuloma in an immune cell induces a pro-inflammatory immune response.",
    "delta_ndcg@10": -1.0,
-   "retriever": "contriever",
-   "strategy": "q2d",
-   "provider": "gemini",
+   "retriever": "bm25",
+   "strategy": "hyde",
+   "provider": "groq",
    "kind": "hurt"
   },
   {
@@ -104,10 +104,10 @@
   {
    "query_id": "PLAIN-3151",
    "text": "Too Much Iodine Can Be as Bad as Too Little",
-   "delta_ndcg@10": 0.8544868182705468,
+   "delta_ndcg@10": 0.8862771375954944,
    "retriever": "bm25",
    "strategy": "hyde",
-   "provider": "gemini",
+   "provider": "groq",
    "kind": "helped"
   },
   {
@@ -156,18 +156,18 @@
    "kind": "hurt"
   },
   {
-   "query_id": "PLAIN-1568",
-   "text": "maple syrup",
-   "delta_ndcg@10": -0.7956176024115139,
-   "retriever": "contriever",
-   "strategy": "q2d",
+   "query_id": "PLAIN-1909",
+   "text": "pork",
+   "delta_ndcg@10": -0.793584067764911,
+   "retriever": "bm25",
+   "strategy": "hyde",
    "provider": "groq",
    "kind": "hurt"
   },
   {
-   "query_id": "PLAIN-1909",
-   "text": "pork",
-   "delta_ndcg@10": -0.793584067764911,
+   "query_id": "PLAIN-1568",
+   "text": "maple syrup",
+   "delta_ndcg@10": -0.7628022872307038,
    "retriever": "bm25",
    "strategy": "hyde",
    "provider": "groq",

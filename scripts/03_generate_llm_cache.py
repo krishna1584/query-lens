@@ -18,6 +18,7 @@ Examples
     python scripts/03_generate_llm_cache.py --provider gemini --dataset scifact --limit 60
     python scripts/03_generate_llm_cache.py --provider groq --tasks passage
     python scripts/03_generate_llm_cache.py --provider gemini --dataset scifact --tasks passage --split test --limit 20
+    python scripts/03_generate_llm_cache.py --provider groq --tasks passage --match-provider gemini
 """
 import argparse
 import random
@@ -48,6 +49,9 @@ def main():
     ap.add_argument("--split", choices=["dev", "test"], default=None,
                     help="only queries from the router's dev (30%%) or test (70%%) split. "
                          "Useful with a tiny daily quota: 'test' queries also count for the router evaluation")
+    ap.add_argument("--match-provider", choices=["gemini", "groq"], default=None,
+                    help="only queries that this OTHER provider already has outputs for, so the two "
+                         "LLMs can be compared on exactly the same queries")
     args = ap.parse_args()
 
     provider = get_provider(args.provider)
@@ -68,8 +72,13 @@ def main():
             qids = qids[: args.limit]
             for task in args.tasks:
                 cache = LLMCache(args.provider, ds, task)
-                todo = [q for q in qids if cache.get(q) is None]
-                print(f"[{ds}/{task}] cached {len(qids) - len(todo)}/{len(qids)}, to do {len(todo)}")
+                task_qids = qids
+                if args.match_provider:
+                    other = LLMCache(args.match_provider, ds, task)
+                    task_qids = [q for q in qids if other.get(q)]
+                qids_for_task = task_qids
+                todo = [q for q in qids_for_task if cache.get(q) is None]
+                print(f"[{ds}/{task}] cached {len(qids_for_task) - len(todo)}/{len(qids_for_task)}, to do {len(todo)}")
                 for i, qid in enumerate(todo, 1):
                     entry, was_cached = cached_generate(
                         provider, ds, task, qid, build_prompt(task, queries[qid], ds), cache)
